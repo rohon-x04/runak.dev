@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090a0d">
+    <meta name="description" content="Discover independent games and apps on PixelPort.">
+    <title>PixelPort // Discover</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="PixelPort home">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>PIXEL<span class="brand-light">PORT</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#discover">Discover</a>
+        <a class="nav-link" href="#catalog" data-store-filter="Games">Games</a>
+        <a class="nav-link" href="#catalog" data-store-filter="Apps">Apps</a>
+      </nav>
+      <a class="publish-link" id="owner-toggle" href="#owner-panel">Owner panel <span aria-hidden="true">[+]</span></a>
+    </header>
+
+    <main id="discover">
+      <div id="storefront">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> SYSTEM ONLINE // INDEPENDENT SOFTWARE</div>
+          <h1>Discover<br><span>your next build.</span></h1>
+          <p>Indie games, useful apps, and tools made by people who give a damn. Browse the collection.</p>
+          <a class="hero-button" href="#catalog"><span class="prompt-mark">&gt;</span> Explore releases <span aria-hidden="true">↓</span></a>
+          <div class="hero-note"><span class="sparkle">[+]</span> NO ALGORITHMS. JUST GOOD SOFTWARE.</div>
+        </div>
+        <div class="hero-art" aria-label="Featured game artwork">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-sun"></div>
+          <div class="art-mountain mountain-back"></div>
+          <div class="art-mountain mountain-front"></div>
+          <div class="art-character">✦</div>
+          <div class="art-label"><span>FEATURED RELEASE // 001</span><strong>Faraway Fields</strong></div>
+          <div class="art-sticker">NEW<br><span>///</span></div>
+        </div>
+        <div class="hero-index"><span>01</span> / 04</div>
+      </section>
+
+      <section class="featured-strip" aria-label="Store highlights">
+        <div class="strip-item"><span class="strip-icon green">✳</span><div><strong>Made by indie teams</strong><small>Big ideas, small studios</small></div></div>
+        <div class="strip-item"><span class="strip-icon orange">↗</span><div><strong>Discover something new</strong><small>Handpicked for curious minds</small></div></div>
+        <div class="strip-item"><span class="strip-icon lilac">♡</span><div><strong>Free to explore</strong><small>No account needed to browse</small></div></div>
+      </section>
+
+      <section class="catalog-section" id="catalog">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow section-eyebrow">THE GOOD STUFF</div>
+            <h2>Explore the collection<span class="heading-dot">.</span></h2>
+          </div>
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="Search games & apps" aria-label="Search games and apps">
+            <kbd>⌘ K</kbd>
+          </label>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="filters" role="group" aria-label="Filter by category">
+            <button class="filter-chip selected" data-filter="All" aria-pressed="true">Everything <span>08</span></button>
+            <button class="filter-chip" data-filter="Games" aria-pressed="false">Games</button>
+            <button class="filter-chip" data-filter="Apps" aria-pressed="false">Apps</button>
+          </div>
+          <label class="sort-control">Sort by <select id="sort" aria-label="Sort listings"><option value="featured">Featured</option><option value="name">Name A–Z</option><option value="rating">Top rated</option></select></label>
+        </div>
+
+        <div class="category-row" aria-label="Browse by genre">
+          <button class="category-tile selected" data-genre="All"><span class="category-emoji">✳</span><span>All picks</span></button>
+          <button class="category-tile" data-genre="Adventure"><span class="category-emoji">🧭</span><span>Adventure</span></button>
+          <button class="category-tile" data-genre="Puzzle"><span class="category-emoji">🧩</span><span>Puzzle</span></button>
+          <button class="category-tile" data-genre="Productivity"><span class="category-emoji">⌘</span><span>Productivity</span></button>
+          <button class="category-tile" data-genre="Creative"><span class="category-emoji">✎</span><span>Creative</span></button>
+          <button class="category-tile" data-genre="Relaxing"><span class="category-emoji">☼</span><span>Relaxing</span></button>
+        </div>
+
+        <div class="results-heading" id="games"><h3>Good things, right now <span>↘</span></h3><span id="result-count">8 picks</span></div>
+        <div class="listing-grid" id="listing-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span>⌕</span><h3>No matches just yet</h3><p>Try a different search or category.</p>
+          <button id="clear-filters">Show everything</button>
+        </div>
+      </section>
+
+      <section class="publish-banner" id="publish">
+        <div class="publish-mark">↗</div>
+        <div><span class="eyebrow">GOT SOMETHING GOOD?</span><h2>Make room for your next big idea.</h2><p>We're making a home for independent creators and their work.</p></div>
+        <span class="publish-status">Publisher onboarding coming soon</span>
+      </section>
+      </div>
+      <section class="owner-panel" id="owner-panel" hidden>
+        <div class="owner-heading">
+          <div>
+            <div class="eyebrow section-eyebrow">PIXELPORT / OWNER STUDIO</div>
+            <h1>Release console<span class="heading-dot">_</span></h1>
+            <p>Publish a game or app listing, then upload new versions without creating duplicate store pages.</p>
+          </div>
+          <a class="back-button" href="#discover">&lt; Back to store</a>
+        </div>
+        <div class="local-notice"><span>!</span><p><strong>Browser-local storage.</strong> Listings, cover images, and release files are saved in this browser only. To publish for everyone, this prototype needs server storage and owner sign-in.</p></div>
+        <form class="upload-form" id="listing-form">
+          <div class="form-grid">
+            <label class="form-field">Game or app name <span>*</span><input name="name" maxlength="60" required placeholder="e.g. Neon Tactics"><small>Same name, type, and platform updates its existing listing with a new release.</small></label>
+            <label class="form-field">Release type <span>*</span><select name="type" required><option value="Game">Game</option><option value="App">App</option></select></label>
+            <label class="form-field">Platform <span>*</span><select name="platform" required><option>Android</option><option>Windows</option><option>macOS</option><option>Linux</option><option>iOS</option></select></label>
+            <label class="form-field">Category <span>*</span><select name="genre" required><option>Adventure</option><option>Puzzle</option><option>Productivity</option><option>Creative</option><option>Relaxing</option></select></label>
+            <label class="form-field">Version <span>*</span><input name="version" maxlength="20" required placeholder="e.g. 1.0.1"><small>Use a new version number for each update.</small></label>
+            <label class="form-field form-wide">Description<textarea name="description" maxlength="240" rows="4" placeholder="What does it do? What makes it worth installing?"></textarea><small>Up to 240 characters. Leave blank on an update to keep the current description.</small></label>
+            <label class="form-field file-field">Cover image<input name="cover" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small>Optional on updates. Leave empty to keep the current cover.</small></label>
+            <label class="form-field file-field">Release file <span>*</span><input name="release" type="file" required><small>The downloadable build for your game or app.</small></label>
+          </div>
+          <div class="upload-preview" id="upload-preview" hidden><img id="preview-image" alt="Cover preview"><span id="preview-name"></span></div>
+          <div class="form-actions"><span class="form-message" id="form-message" role="status">First upload creates a listing; matching name and type adds a release.</span><button class="submit-button" type="submit"><span aria-hidden="true">&gt;_</span> Save listing</button></div>
+        </form>
+        <div class="owner-list">
+          <div class="results-heading"><h3>Your listings <span>//</span></h3><span id="owner-count">0 listings</span></div>
+          <div class="owner-list-items" id="owner-list-items"></div>
+        </div>
+      </section>
+      <section class="detail-page" id="detail-page" aria-live="polite" hidden></section>
+    </main>
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark">&gt;_</span><span>PIXEL<span class="brand-light">PORT</span></span></a><span>INDEPENDENT SOFTWARE // REAL PEOPLE</span><span>© 2025 PixelPort</span></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
